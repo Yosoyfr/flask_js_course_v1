@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productos – Flask + JS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script type="module" src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Gestor de productos</h1>
+        <p>App construida con <strong>Flask + JavaScript</strong></p>
+    </header>
+
+    <section class="panel">
+        <h2>Agregar producto</h2>
+        <form id="form-producto" enctype="multipart/form-data">
+            <input type="text" id="nombre" name="nombre" placeholder="Nombre del producto" required />
+            <input type="number" id="precio" name="precio" placeholder="Precio" step="0.01" required />
+            <input type="file" id="imagen" name="imagen" accept="image/*" />
+            <button type="submit">Agregar</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Productos</h2>
+        <div id="loader" class="loader" style="display:none;">⏳ Cargando productos...</div>
+        <div id="lista"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Agregar comentario</h2>
+        <div class="comentario-form">
+            <input type="number" id="idProducto" placeholder="ID del producto" />
+            <input type="text" id="usuario" placeholder="Tu nombre" />
+            <input type="text" id="texto" placeholder="Comentario" />
+            <button id="btnComentar">Enviar comentario</button>
+        </div>
+    </section>
+
+    <footer>
+        <small>Curso: Python con JavaScript – Desarrollo y Despliegue</small>
+    </footer>
+</body>
+</html>
